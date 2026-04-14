@@ -73,6 +73,11 @@ Elencate **tutti** gli endpoint che pianificate di implementare.
 - Perché avete scelto quel livello?
 - (Livello 1+) Perché MongoDB o Redis per quel sotto-dominio specifico?
 
+#### 7. Struttura e navigabilità del documento
+- Il documento deve essere ordinato in sezioni chiare e facilmente consultabili
+- Usate titoli coerenti e, se utile, un indice iniziale con link interni
+- Chi legge deve trovare rapidamente diagramma, schema ER/NoSQL, API e wireframe
+
 ---
 
 ## Fase 2 — Implementazione
@@ -91,9 +96,13 @@ Elencate **tutti** gli endpoint che pianificate di implementare.
 - [ ] `docker-compose up --build` avvia tutti i servizi senza errori fatali
 - [ ] Il frontend è raggiungibile nel browser
 - [ ] Gli endpoint principali del backend rispondono (verificabile dal browser o da `/docs`)
+- [ ] Le funzionalità principali includono gestione dei casi limite (es. risorsa non trovata → `404`, input non valido → `400`/`422`)
+- [ ] La separazione dei layer è rispettata (routing, business logic, accesso dati)
 - [ ] Il README contiene i comandi per avviare il progetto
 - [ ] File `.env.example` con tutti i nomi delle variabili d'ambiente (senza valori reali)
 - [ ] File `.gitignore` appropriato: niente `.env`, niente `node_modules/`, niente `__pycache__/`, niente build artifacts
+- [ ] `docker-compose.yml` include reti e volumi coerenti con i servizi (in particolare persistenza DB)
+- [ ] Dockerfile e configurazione Docker sono puliti e minimali (niente credenziali hardcoded, dipendenze coerenti)
 - [ ] Il diario di lavoro è presente e aggiornato in `docs/diary.md`
 
 ### Checkpoint intermedio (Giorno 14)
@@ -135,6 +144,7 @@ Non serve avere tutto funzionante. Serve capire dove siete e pianificare i giorn
 Ripassate a memoria questi flussi e concetti:
 
 - Il percorso completo di una richiesta HTTP: browser → Nginx → backend → DB → risposta → browser
+- Cosa succede se un passaggio fallisce (es. DB non raggiungibile, token non valido, endpoint inesistente)
 - La struttura del `docker-compose.yml`: cosa fa ogni servizio, come comunicano tra di loro
 - Lo schema ER: le tabelle, le relazioni, perché sono strutturate così
 - Come Nginx fa il routing (quale `location` manda la richiesta dove)
